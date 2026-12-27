@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-test/
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+.tmp/
+.cache/
+models/
+.DS_Store
+Thumbs.db
