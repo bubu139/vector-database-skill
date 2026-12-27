@@ -11,7 +11,7 @@
 | Module | Single Responsibility |
 |---|---|
 | `src/types.ts` | Domain types, limits, constants, `Result<T>`, and `Embedder` interface. |
-| `src/config.ts` | Shared data directory resolution across CLI flags, `PLUGIN_DATA`, and env overrides. |
+| `src/config.ts` | Shared data directory and ONNX model cache directory resolution across CLI, MCP server, and hook. |
 | `src/text.ts` | UTF-8 NFC normalization, codepoint-safe truncation, secret detection, workspace key canonicalization, FTS5 query sanitization, and workspace path containment. |
 | `src/embedder.ts` | Local ONNX feature extraction (`@huggingface/transformers`), E5 `passage:` / `query:` prefixing, and L2 normalization. |
 | `src/store.ts` | `node:sqlite` (`DatabaseSync`) persistence, WAL mode, schema migration (`PRAGMA user_version`), FTS5 trigger sync, and append-only `memory_events` logging. |

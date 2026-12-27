@@ -19,3 +19,9 @@ export function resolveDataDir(explicitDir?: string, argv: readonly string[] = [
   if (envDir) return path.resolve(envDir);
   return path.join(os.homedir(), '.vector-memory-data');
 }
+
+export function resolveModelCacheDir(): string {
+  const envCache = process.env.VECTOR_MEMORY_CACHE_DIR?.trim();
+  if (envCache) return path.resolve(envCache);
+  return path.join(os.homedir(), '.cache', 'antigravity-vector-memory', 'models');
+}

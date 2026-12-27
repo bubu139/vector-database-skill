@@ -75,10 +75,10 @@ async function main(): Promise<void> {
   }
 
   const dataDir = resolveDataDir(getStringFlag(flags, 'data-dir'));
-  const embedder = new LocalOnnxEmbedder(dataDir);
+  const embedder = new LocalOnnxEmbedder();
 
   if (command === 'warmup') {
-    process.stdout.write(`Loading embedding model "${embedder.modelName}" into ${path.join(dataDir, 'models')}...\n`);
+    process.stdout.write(`Loading embedding model "${embedder.modelName}" into ${embedder.cacheDir}...\n`);
     const vec = await embedder.embedQuery('warmup');
     process.stdout.write(`Ready (${vec.length} dimensions).\n`);
     return;

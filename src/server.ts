@@ -20,7 +20,7 @@ export async function startServer(argv: readonly string[] = process.argv.slice(2
   const dataDir = resolveDataDir(undefined, argv);
   const dbPath = path.join(dataDir, 'memory.sqlite');
   const store = new MemoryStore(dbPath);
-  const embedder = new LocalOnnxEmbedder(dataDir);
+  const embedder = new LocalOnnxEmbedder();
   const service = new MemoryService(store, embedder);
 
   const server = new McpServer({

@@ -1,5 +1,5 @@
-import path from 'node:path';
 import { env, pipeline, type FeatureExtractionPipeline } from '@huggingface/transformers';
+import { resolveModelCacheDir } from './config.js';
 import { LIMITS, type Embedder } from './types.js';
 
 export function l2Normalize(values: Float32Array): Float32Array {
@@ -19,12 +19,12 @@ export function l2Normalize(values: Float32Array): Float32Array {
 
 export class LocalOnnxEmbedder implements Embedder {
   readonly modelName: string;
-  private readonly cacheDir: string;
+  readonly cacheDir: string;
   private extractorPromise: Promise<FeatureExtractionPipeline> | null = null;
 
-  constructor(dataDir: string, modelName?: string) {
+  constructor(cacheDir?: string, modelName?: string) {
     this.modelName = modelName?.trim() || process.env.VECTOR_MEMORY_MODEL?.trim() || LIMITS.DEFAULT_MODEL;
-    this.cacheDir = path.join(dataDir, 'models');
+    this.cacheDir = cacheDir?.trim() || resolveModelCacheDir();
   }
 
   private getExtractor(): Promise<FeatureExtractionPipeline> {

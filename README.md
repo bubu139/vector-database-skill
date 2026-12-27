@@ -66,8 +66,9 @@ npm run cli -- export --workspace /path/to/repo
 
 | Environment Variable | Default | Description |
 |---|---|---|
-| `VECTOR_MEMORY_MODEL` | `Xenova/multilingual-e5-small` | Local ONNX embedding model ID (cached under `${PLUGIN_DATA}/models`). |
-| `VECTOR_MEMORY_DATA_DIR` | `${PLUGIN_DATA}` or `~/.vector-memory-data` | Override directory for `memory.sqlite` and model cache. |
+| `VECTOR_MEMORY_MODEL` | `Xenova/multilingual-e5-small` | Local ONNX embedding model ID. |
+| `VECTOR_MEMORY_CACHE_DIR` | `~/.cache/antigravity-vector-memory/models` | Shared local cache for ONNX model files (reused by both `npm run warmup` and the MCP server). |
+| `VECTOR_MEMORY_DATA_DIR` | `${PLUGIN_DATA}` or `~/.vector-memory-data` | Override directory for `memory.sqlite`. |
 
 ## Development
 
