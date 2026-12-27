@@ -1,0 +1,14 @@
+{
+  "name": "vector-memory",
+  "displayName": "Vector Memory",
+  "version": "0.1.0",
+  "description": "Local hybrid vector + FTS5 cross-session memory for Antigravity workspaces to save tokens with automatic staleness checks.",
+  "logo": "assets/logo.svg",
+  "homepage": "https://github.com/bubu139/vector-database-skill",
+  "repository": "https://github.com/bubu139/vector-database-skill",
+  "suggestedPrompts": [
+    "Recall key architecture decisions and conventions for this workspace",
+    "Remember our newly finalized architecture decision for this project",
+    "Inspect memory stats and prune any stale workspace memories"
+  ]
+}
